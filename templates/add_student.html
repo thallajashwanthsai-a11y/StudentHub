@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student | StudentHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .custom-dropdown {
+            position: relative;
+            width: 100%;
+        }
+
+        .dropdown-trigger {
+            width: 100%;
+            min-height: 52px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #d8d2e8;
+            border-radius: 10px;
+            color: #29213d;
+            font-family: inherit;
+            font-size: 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .dropdown-trigger:hover,
+        .dropdown-trigger.open {
+            border-color: #7545d6;
+        }
+
+        .dropdown-trigger.open {
+            box-shadow: 0 0 0 3px rgba(117, 69, 214, 0.12);
+        }
+
+        .dropdown-arrow {
+            font-size: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .dropdown-trigger.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            width: 100%;
+            max-height: 260px;
+            overflow-y: auto;
+            padding: 7px;
+            background: #fff;
+            border: 1px solid #e3ddf0;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(35, 20, 70, 0.15);
+            z-index: 100;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-option {
+            width: 100%;
+            padding: 13px 14px;
+            margin: 2px 0;
+            display: block;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #29213d;
+            font-family: inherit;
+            font-size: 15px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+
+        .dropdown-option:hover {
+            background: #f1ebff;
+            color: #6333c5;
+        }
+
+        .dropdown-option.selected {
+            background: #eee6ff;
+            color: #6333c5;
+            font-weight: 600;
+        }
+
+        .dropdown-error {
+            display: none;
+            margin-top: 7px;
+            color: #d43b4b;
+            font-size: 13px;
+        }
+
+        .dropdown-error.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="brand">🎓 StudentHub</div>
+
+    <p class="nav-label">MENU</p>
+
+    <a href="{{ url_for('index') }}" class="nav-link">▦ Dashboard</a>
+    <a href="{{ url_for('add_student') }}" class="nav-link active">＋ Add Student</a>
+
+    <div class="sidebar-footer">Student Management System</div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">STUDENT MANAGEMENT</p>
+            <h1>Add New Student</h1>
+            <p class="subtitle">Enter student details to register a new student.</p>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="secondary-btn">← Dashboard</a>
+    </header>
+
+    <section class="form-card">
+
+        <div class="section-heading">
+            <h2>Student Information</h2>
+            <p>Fields marked with * are required.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('add_student') }}" id="studentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="student@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="Enter phone number">
+                </div>
+
+                <!-- Department custom dropdown -->
+                <div class="form-group">
+                    <label>Department *</label>
+
+                    <div class="custom-dropdown" data-dropdown>
+                        <input type="hidden" name="department" id="department">
+
+                        <button type="button"
+                                class="dropdown-trigger"
+                                aria-expanded="false">
+                            <span class="dropdown-value">Select Department</span>
+                            <span class="dropdown-arrow">⌄</span>
+                        </button>
+
+                        <div class="dropdown-menu" role="listbox">
+                            <button type="button" class="dropdown-option" data-value="CSE">Computer Science (CSE)</button>
+                            <button type="button" class="dropdown-option" data-value="AIDS">AI & Data Science</button>
+                            <button type="button" class="dropdown-option" data-value="ECE">Electronics (ECE)</button>
+                            <button type="button" class="dropdown-option" data-value="EEE">Electrical (EEE)</button>
+                            <button type="button" class="dropdown-option" data-value="MECH">Mechanical</button>
+                            <button type="button" class="dropdown-option" data-value="CIVIL">Civil</button>
+                        </div>
+
+                        <p class="dropdown-error">Please select a department.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Course *</label>
+                    <input type="text" id="course" name="course"
+                           placeholder="e.g. B.Tech AI & DS" required>
+                </div>
+
+                <!-- Academic year custom dropdown -->
+                <div class="form-group">
+                    <label>Academic Year *</label>
+
+                    <div class="custom-dropdown" data-dropdown>
+                        <input type="hidden" name="year" id="year">
+
+                        <button type="button"
+                                class="dropdown-trigger"
+                                aria-expanded="false">
+                            <span class="dropdown-value">Select Academic Year</span>
+                            <span class="dropdown-arrow">⌄</span>
+                        </button>
+
+                        <div class="dropdown-menu" role="listbox">
+                            <button type="button" class="dropdown-option" data-value="1">First Year</button>
+                            <button type="button" class="dropdown-option" data-value="2">Second Year</button>
+                            <button type="button" class="dropdown-option" data-value="3">Third Year</button>
+                            <button type="button" class="dropdown-option" data-value="4">Fourth Year</button>
+                            <button type="button" class="dropdown-option" data-value="5">Fifth Year</button>
+                            <button type="button" class="dropdown-option" data-value="6">Sixth Year</button>
+                        </div>
+
+                        <p class="dropdown-error">Please select an academic year.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="primary-btn">
+                    ＋ Register Student
+                </button>
+
+                <a href="{{ url_for('index') }}" class="secondary-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+    <footer>© 2026 StudentHub. All rights reserved.</footer>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dropdowns = document.querySelectorAll("[data-dropdown]");
+
+    dropdowns.forEach(function (dropdown) {
+        const trigger = dropdown.querySelector(".dropdown-trigger");
+        const menu = dropdown.querySelector(".dropdown-menu");
+        const valueInput = dropdown.querySelector("input[type='hidden']");
+        const valueText = dropdown.querySelector(".dropdown-value");
+        const error = dropdown.querySelector(".dropdown-error");
+        const options = dropdown.querySelectorAll(".dropdown-option");
+
+        trigger.addEventListener("click", function () {
+            const isOpen = menu.classList.contains("show");
+
+            document.querySelectorAll(".dropdown-menu").forEach(function (item) {
+                item.classList.remove("show");
+            });
+
+            document.querySelectorAll(".dropdown-trigger").forEach(function (item) {
+                item.classList.remove("open");
+                item.setAttribute("aria-expanded", "false");
+            });
+
+            if (!isOpen) {
+                menu.classList.add("show");
+                trigger.classList.add("open");
+                trigger.setAttribute("aria-expanded", "true");
+            }
+        });
+
+        options.forEach(function (option) {
+            option.addEventListener("click", function () {
+                valueInput.value = option.dataset.value;
+                valueText.textContent = option.textContent;
+
+                options.forEach(function (item) {
+                    item.classList.remove("selected");
+                });
+
+                option.classList.add("selected");
+                error.classList.remove("show");
+                menu.classList.remove("show");
+                trigger.classList.remove("open");
+                trigger.setAttribute("aria-expanded", "false");
+            });
+        });
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!event.target.closest("[data-dropdown]")) {
+            document.querySelectorAll(".dropdown-menu").forEach(function (menu) {
+                menu.classList.remove("show");
+            });
+
+            document.querySelectorAll(".dropdown-trigger").forEach(function (trigger) {
+                trigger.classList.remove("open");
+                trigger.setAttribute("aria-expanded", "false");
+            });
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            document.querySelectorAll(".dropdown-menu").forEach(function (menu) {
+                menu.classList.remove("show");
+            });
+
+            document.querySelectorAll(".dropdown-trigger").forEach(function (trigger) {
+                trigger.classList.remove("open");
+                trigger.setAttribute("aria-expanded", "false");
+            });
+        }
+    });
+
+    document.getElementById("studentForm").addEventListener("submit", function (event) {
+        let valid = true;
+
+        dropdowns.forEach(function (dropdown) {
+            const value = dropdown.querySelector("input[type='hidden']").value;
+            const error = dropdown.querySelector(".dropdown-error");
+
+            if (!value) {
+                error.classList.add("show");
+                valid = false;
+            }
+        });
+
+        if (!valid) {
+            event.preventDefault();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

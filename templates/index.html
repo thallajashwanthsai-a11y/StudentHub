@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub | Student Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .edit-btn {
+            background: #eee6ff;
+            color: #6333c5;
+        }
+
+        .edit-btn:hover {
+            background: #ded0ff;
+        }
+
+        .delete-btn {
+            background: #ffe8eb;
+            color: #d43b4b;
+        }
+
+        .delete-btn:hover {
+            background: #ffd3d9;
+        }
+
+        .student-profile-link {
+            color: #302747;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .student-profile-link:hover {
+            color: #7654d8;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="brand">🎓 StudentHub</div>
+    <p class="nav-label">MENU</p>
+    <a href="{{ url_for('index') }}" class="nav-link active">▦ Dashboard</a>
+    <a href="{{ url_for('add_student') }}" class="nav-link">＋ Add Student</a>
+    <div class="sidebar-footer">Student Management System</div>
+</div>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h1>Dashboard</h1>
+            <p class="subtitle">Manage your students in one place.</p>
+        </div>
+        <div class="header-actions">
+    <a href="{{ url_for('export_students') }}" class="export-btn">
+        ↓ Export CSV
+    </a>
+
+    <a href="{{ url_for('add_student') }}" class="primary-btn">
+        ＋ Add Student
+    </a>
+</div>
+    </header>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon purple">♙</div>
+            <p>Total Students</p>
+            <h2>{{ total }}</h2>
+            <span>Registered students</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">▤</div>
+            <p>Departments</p>
+            <h2>{{ departments }}</h2>
+            <span>Active departments</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>System Status</p>
+            <h2>Active</h2>
+            <span>Database connected</span>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>Student Directory</h2>
+                <p>View and manage registered students.</p>
+            </div>
+        </div>
+
+        <form action="{{ url_for('index') }}" method="GET" class="search-form">
+            <input type="text" name="search"
+                   placeholder="Search by name, email, department or course..."
+                   value="{{ search }}">
+            <button type="submit">Search</button>
+            {% if search %}
+                <a href="{{ url_for('index') }}" class="clear-search">Clear</a>
+            {% endif %}
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STUDENT</th>
+                        <th>EMAIL</th>
+                        <th>DEPARTMENT</th>
+                        <th>COURSE</th>
+                        <th>YEAR</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>
+                            <div class="student-name">
+                                <div class="avatar">{{ student['name'][0]|upper }}</div>
+
+                                <a href="{{ url_for('student_details', student_id=student['id']) }}"
+                                   class="student-profile-link">
+                                    {{ student['name'] }}
+                                </a>
+                            </div>
+                        </td>
+
+                        <td>{{ student['email'] }}</td>
+                        <td>{{ student['department'] }}</td>
+                        <td>{{ student['course'] }}</td>
+                        <td>
+                            <span class="year-badge">
+                                Year {{ student['year'] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a href="{{ url_for('edit_student', student_id=student['id']) }}"
+                                   class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <form action="{{ url_for('delete_student', student_id=student['id']) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Delete this student?');">
+                                    <button type="submit" class="delete-btn">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <div class="empty-icon">♙</div>
+                            <strong>No students found</strong>
+                            <p>Add your first student to get started.</p>
+                            <a href="{{ url_for('add_student') }}" class="primary-btn">＋ Add Student</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>© 2026 StudentHub. All rights reserved.</footer>
+</main>
+
+</body>
+</html>

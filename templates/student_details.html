@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ student['name'] }} | StudentHub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .profile-page {
+            padding: 35px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .profile-header h1 {
+            margin: 0 0 8px;
+            color: #29213d;
+        }
+
+        .profile-header p {
+            color: #827b91;
+            margin: 0;
+        }
+
+        .profile-card {
+            background: #ffffff;
+            border: 1px solid #eeeaf5;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 8px 30px rgba(43, 29, 77, 0.06);
+        }
+
+        .profile-identity {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid #eeeaf5;
+            margin-bottom: 28px;
+        }
+
+        .profile-avatar {
+            width: 82px;
+            height: 82px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #7654d8, #a78bfa);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .profile-identity h2 {
+            margin: 0 0 7px;
+            color: #29213d;
+            font-size: 25px;
+        }
+
+        .profile-identity p {
+            margin: 0;
+            color: #827b91;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .detail-item {
+            background: #faf9fd;
+            border: 1px solid #f0edf6;
+            border-radius: 13px;
+            padding: 19px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #898197;
+            font-size: 13px;
+            margin-bottom: 9px;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: #302747;
+            font-size: 16px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .profile-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .edit-profile-btn {
+            background: #7654d8;
+            color: white;
+        }
+
+        .edit-profile-btn:hover {
+            background: #6240c0;
+            transform: translateY(-2px);
+        }
+
+        .back-profile-btn {
+            background: #f0edf7;
+            color: #51436f;
+        }
+
+        .back-profile-btn:hover {
+            background: #e5def3;
+        }
+
+        @media (max-width: 650px) {
+            .profile-page {
+                padding: 22px 15px;
+            }
+
+            .profile-card {
+                padding: 22px 17px;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .profile-identity {
+                align-items: flex-start;
+            }
+
+            .profile-avatar {
+                width: 65px;
+                height: 65px;
+                border-radius: 17px;
+                font-size: 25px;
+            }
+
+            .profile-identity h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">🎓 StudentHub</div>
+
+        <nav>
+            <a href="{{ url_for('index') }}">📊 Dashboard</a>
+            <a href="{{ url_for('add_student') }}">➕ Add Student</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="profile-page">
+
+            <div class="profile-header">
+                <div>
+                    <h1>Student Profile</h1>
+                    <p>View complete student information.</p>
+                </div>
+            </div>
+
+            <section class="profile-card">
+
+                <div class="profile-identity">
+                    <div class="profile-avatar">
+                        {{ student['name'][0]|upper }}
+                    </div>
+
+                    <div>
+                        <h2>{{ student['name'] }}</h2>
+                        <p>Student ID: #{{ student['id'] }}</p>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+
+                    <div class="detail-item">
+                        <span class="detail-label">EMAIL ADDRESS</span>
+                        <div class="detail-value">{{ student['email'] }}</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">PHONE NUMBER</span>
+                        <div class="detail-value">
+                            {{ student['phone'] or 'Not provided' }}
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">DEPARTMENT</span>
+                        <div class="detail-value">{{ student['department'] }}</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">COURSE</span>
+                        <div class="detail-value">{{ student['course'] }}</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">ACADEMIC YEAR</span>
+                        <div class="detail-value">Year {{ student['year'] }}</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-label">REGISTRATION DATE</span>
+                        <div class="detail-value">{{ student['created_at'] }}</div>
+                    </div>
+
+                </div>
+
+                <div class="profile-actions">
+                    <a href="{{ url_for('edit_student', student_id=student['id']) }}"
+                       class="profile-btn edit-profile-btn">
+                        ✏️ Edit Student
+                    </a>
+
+                    <a href="{{ url_for('index') }}"
+                       class="profile-btn back-profile-btn">
+                        ← Back to Dashboard
+                    </a>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>
