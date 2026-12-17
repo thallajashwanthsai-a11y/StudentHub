@@ -1,30 +1,43 @@
-# StudentHub – Student Management System
+# 🎓 StudentHub – Student Management System
 
-StudentHub is a web-based Student Management System developed using Python and Flask. It provides a simple and modern interface for managing student records efficiently.
+A modern and responsive Student Management System built using Python, Flask, SQLite, HTML, CSS, and JavaScript.
 
-## Features
+StudentHub provides a simple and user-friendly interface to manage student records efficiently.
 
-- Dashboard with student statistics
-- Add new student records
-- View individual student profiles
-- Edit student information
-- Delete student records
-- Search students by name, email, department, or course
-- Export student records to CSV
-- SQLite database integration
-- Responsive user interface
+## 📸 Screenshots
 
-## Technologies Used
+### Dashboard
+![StudentHub Dashboard](screenshots/dashboard.png)
 
-- Python
-- Flask
-- SQLite
-- HTML5
-- CSS3
-- JavaScript
-- Jinja2
+### Add Student
+![Add Student](screenshots/add-student.png)
 
-## Project Structure
+### Student Details
+![Student Details](screenshots/student-details.png)
+
+## ✨ Features
+
+- Modern and responsive dashboard.
+- Add new student records.
+- View individual student profiles.
+- Edit existing student information.
+- Delete student records.
+- Search students by name, email, department, or course.
+- SQLite database integration.
+- Export student records as CSV.
+- Automatic database initialization.
+- User-friendly interface with a modern purple theme.
+
+## 🛠️ Technologies Used
+
+- **Python** – Backend programming
+- **Flask** – Web framework
+- **SQLite** – Database management
+- **HTML5** – Page structure
+- **CSS3** – Styling and responsive layout
+- **JavaScript** – Frontend interactions
+
+## 📂 Project Structure
 
 ```text
 StudentHub/
@@ -33,69 +46,88 @@ StudentHub/
 ├── database.py
 ├── requirements.txt
 ├── README.md
+├── .gitignore
 │
 ├── database/
-│   └── studenthub.db
 │
-├── templates/
-│   ├── index.html
-│   ├── add_student.html
-│   ├── edit_student.html
-│   └── student_details.html
+├── screenshots/
+│   ├── dashboard.png
+│   ├── add-student.png
+│   └── student-details.png
 │
-└── static/
-    ├── style.css
-    └── script.js
+├── static/
+│   ├── style.css
+│   └── script.js
+│
+└── templates/
+    ├── index.html
+    ├── add_student.html
+    ├── edit_student.html
+    └── student_details.html
 ```
 
-## Installation and Setup
+## ⚙️ Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/thallajashwanthsai-a11y/StudentHub.git
 ```
 
-2. Navigate into the project:
+### 2. Navigate to the project folder
 
 ```bash
 cd StudentHub
 ```
 
-3. Create a virtual environment:
+### 3. Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-4. Activate it on Windows:
+### 4. Activate the virtual environment
+
+**Windows PowerShell:**
 
 ```powershell
-.venv\Scripts\activate
+.venv\Scripts\Activate.ps1
 ```
 
-5. Install dependencies:
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-6. Run the application:
+### 6. Run the application
 
 ```bash
 python app.py
 ```
 
-7. Open in your browser:
+The application will automatically open in Chrome when configured.
 
-```text
-http://127.0.0.1:5000
-```
+You can also access it at:
 
-## Database
+`http://127.0.0.1:5000`
 
-StudentHub uses SQLite to store student information, including names, email addresses, phone numbers, departments, courses, and academic years.
+## 🗄️ Database
 
-## Author
+StudentHub uses SQLite to store student information.
 
-Developed as part of a Python Development Internship.
+The database is automatically initialized when the application starts.
+
+## 🎯 Project Objective
+
+This project was developed as part of a Python Development Internship to demonstrate practical knowledge of backend development, database integration, frontend logic, and responsive user interface design.
+
+## 👨‍💻 Author
+
+**Jashwanth Sai**
+
+GitHub: [thallajashwanthsai-a11y](https://github.com/thallajashwanthsai-a11y)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
